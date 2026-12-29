@@ -13,7 +13,7 @@ const jwt = require('jsonwebtoken');
 
 // DB Connections
 const mongoose = require("mongoose");
-mongoose.connect("mongodb://localhost:27017/achievementsHub");
+mongoose.connect(process.env.DB_URL);
 const db = mongoose.connection;
 db.on("error", console.error.bind(console, "Connection Error:"));
 db.on("open", () => {
@@ -24,7 +24,7 @@ const app = express();
 
 // CORS Configuration (allow credentials for session cookies)
 app.use(cors({
-  origin: 'http://localhost:5173',  // Frontend URL
+  origin: true,  // Frontend URL
   credentials: true,  // Allow credentials (cookies)
 }));
 
@@ -192,6 +192,7 @@ app.post('/api/changePassword', async(req, res)=> {
 });
 
 // Start Server
-app.listen(8080, () => {
-  console.log("server listening on port 8080");
+const port = process.env.PORT || 8080;
+app.listen(port, () => {
+  console.log("server listening on port" + port);
 });
